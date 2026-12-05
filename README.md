@@ -1,54 +1,159 @@
-# 🎮 Game Glitch Investigator: The Impossible Guesser
 
-## 🚨 The Situation
+# Game Glitch Investigator
 
-You asked an AI to build a simple "Number Guessing Game" using Streamlit.
-It wrote the code, ran away, and now the game is unplayable. 
+## Project Overview
 
-- You can't win.
-- The hints lie to you.
-- The secret number seems to have commitment issues.
+Game Glitch Investigator is an interactive number-guessing
+game built using Python and Streamlit. The purpose of this
+project was to investigate, identify, and repair bugs in
+an AI-generated application through human oversight,
+AI collaboration, and automated testing.
 
-## 🛠️ Setup
+## Technologies Used
 
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run the broken app: `python -m streamlit run app.py`
+- Python
+- Streamlit
+- Pytest
+- ChatGPT
+- Git and GitHub
 
-## 🕵️‍♂️ Your Mission
+## Bugs Identified and Fixed
 
-1. **Play the game.** Open the "Developer Debug Info" tab in the app to see the secret number. Try to win.
-2. **Find the State Bug.** Why does the secret number change every time you click "Submit"? Ask ChatGPT: *"How do I keep a variable from resetting in Streamlit when I click a button?"*
-3. **Fix the Logic.** The hints ("Higher/Lower") are wrong. Fix them.
-4. **Refactor & Test.** - Move the logic into `logic_utils.py`.
-   - Run `pytest` in your terminal.
-   - Keep fixing until all tests pass!
+| Bug | Solution |
+|-----|----------|
+| Indentation error | Corrected the New Game conditional block. |
+| Game status not resetting | Implemented a complete session state reset. |
+| Previous guess history remaining | Cleared history when starting a new game. |
+| Incorrect numerical comparisons | Removed unnecessary string conversions. |
+| Inconsistent scoring | Applied consistent penalties for incorrect guesses. |
+| Invalid input consuming attempts | Validated input before counting attempts. |
+| Incorrect difficulty range | Used the selected difficulty to determine the range. |
+| Decimal input being truncated | Restricted input to whole numbers. |
 
-## 📝 Document Your Experience
+## Project Structure
 
-- [ ] Describe the game's purpose.
-- [ ] Detail which bugs you found.
-- [ ] Explain what fixes you applied.
+- app.py: Streamlit interface and session state management.
+- logic_utils.py: Refactored game logic and utility functions.
+- tests/test_game_logic.py: Automated test suite.
+- reflection.md: Project reflection and debugging experience.
+- ai_interactions.md: Documentation for stretch feature SF7.
+- requirements.txt: Project dependencies.
 
-## 📸 Demo Walkthrough
+## Installation and Setup
 
-Describe your fixed game in numbered steps so a reader can follow along without watching a video:
+Clone the repository:
 
-1. <!-- Describe this step -->
-2. <!-- Describe this step -->
-3. <!-- Describe this step -->
-4. <!-- Describe this step -->
-5. <!-- Add more steps as needed -->
+```bash
+git clone https://github.com/richiee2/ai110-module1show-gameglitchinvestigator-starter.git
 
-**Screenshot** *(optional)*: <!-- Insert a screenshot of your fixed, winning game here -->
-
-## 🧪 Test Results
-
+cd ai110-module1show-gameglitchinvestigator-starter
 ```
-# Paste your pytest output here, e.g.:
-# pytest tests/
-# ========================= X passed in 0.XXs =========================
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-## 🚀 Stretch Features
+Install dependencies:
 
-- [ ] [If you choose to complete Challenge 4, describe the Enhanced UI changes here — a screenshot is optional]
+```bash
+python -m pip install -r requirements.txt
+```
+
+Launch the application:
+
+```bash
+python -m streamlit run app.py
+```
+
+## Demo Walkthrough
+
+1. Launch the Streamlit application.
+2. Select Easy, Normal, or Hard difficulty.
+3. Enter a whole number within the displayed range.
+4. Submit the guess and review the directional hint.
+5. Continue guessing until you win or run out of attempts.
+6. Click New Game to reset the game.
+7. Expand Developer Debug Info to inspect the session state.
+
+## Automated Testing
+
+Run the automated test suite:
+
+```bash
+python -m pytest -v
+```
+
+### Actual Test Results
+
+```text
+collected 21 items
+
+test_winning_guess PASSED
+test_guess_too_high PASSED
+test_guess_too_low PASSED
+test_high_guess_hint PASSED
+test_low_guess_hint PASSED
+test_valid_guess PASSED
+test_empty_guess PASSED
+test_whitespace_guess PASSED
+test_invalid_text PASSED
+test_decimal_guess PASSED
+test_none_guess PASSED
+test_negative_guess PASSED
+test_extremely_large_guess PASSED
+test_easy_range PASSED
+test_normal_range PASSED
+test_hard_range PASSED
+test_first_attempt_win_score PASSED
+test_high_guess_penalty PASSED
+test_even_attempt_penalty PASSED
+test_low_guess_penalty PASSED
+test_minimum_winning_points PASSED
+
+=============== 21 passed in 0.03s ===============
+```
+
+### Testing Summary
+
+| Metric | Before Repairs | After Repairs |
+|--------|----------------|---------------|
+| Total automated tests | 3 | 21 |
+| Passed | 0 | 21 |
+| Failed | 3 | 0 |
+| Success rate | 0% | 100% |
+
+## Stretch Feature: Test Generation (SF7)
+
+ChatGPT assisted in generating 18 additional automated
+tests covering input validation, edge cases, hint accuracy,
+difficulty ranges, and scoring consistency.
+
+All 21 automated tests passed successfully.
+
+## AI Collaboration
+
+ChatGPT assisted with debugging, refactoring, identifying
+session state issues, and generating automated tests.
+All changes were implemented and tested manually by the
+developer.
+
+## Limitations
+
+The automated tests primarily verify the utility functions.
+Streamlit session state and interface behavior were verified
+through manual gameplay testing.
+
+## Conclusion
+
+This project demonstrated the importance of human oversight,
+systematic debugging, automated testing, and responsible AI
+collaboration when developing reliable software.
+
+## Author
+
+Richard Bowes-Edwards
+
+CodePath AI110
